@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NHỮNG CHÚ NGỰA CON | Premium Neon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --neon-blue: #00d2ff;
+            --neon-green: #39ff14;
+            --neon-purple: #bc13fe;
+            --neon-red: #ff3131;
+            --neon-yellow: #fff01f;
+            --neon-pink: #ff00ff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg-body);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(0, 210, 255, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(255, 0, 255, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* --- PHẦN ĐẦU (NAV): PHẲNG, ĐEN NHẠT --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100px;
+            background: #1e293b; border-bottom: 3px solid var(--neon-blue);
+            z-index: 1000; display: flex; align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-inner { width: 100%; max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; }
+
+        .brand { 
+            font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 900; 
+            text-decoration: none; letter-spacing: -1.5px; text-transform: uppercase; line-height: 1;
+            background: linear-gradient(90deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            transition: var(--transition);
+        }
+        .brand:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+        }
+
+        .menu-group { display: flex; gap: 10px; list-style: none; }
+        .menu-group a {
+            text-decoration: none; color: #ffffff; font-size: 14px; font-weight: 800;
+            padding: 12px 20px; border-radius: 12px; transition: var(--transition);
+            text-transform: uppercase; border: 2px solid transparent; display: inline-block;
+        }
+
+        /* MENU CON (DROPDOWN) */
+        .dropdown { position: relative; }
+        .sub-menu {
+            position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(10px);
+            background: #1e293b; padding: 15px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+            opacity: 0; pointer-events: none; transition: var(--transition); list-style: none;
+            min-width: 220px; text-align: center;
+        }
+        .dropdown:hover .sub-menu { opacity: 1; transform: translateX(-50%) translateY(5px); pointer-events: auto; }
+
+        .nav-sub-item { display: block; padding: 12px; text-decoration: none; font-weight: 800; font-size: 14px; transition: var(--transition); }
+        .nav-sub-item:hover { transform: scale(1.05); background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
+
+        /* MÀU NEON CHI TIẾT CHO SUB-MENU */
+        .nav-gioi-thieu + .sub-menu .nav-sub-item { color: var(--neon-green) !important; text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
+        .nav-tin-tuc + .sub-menu .nav-sub-item { color: var(--neon-red) !important; text-shadow: 0 0 8px rgba(255, 49, 49, 0.4); }
+        .nav-to-hop + .sub-menu .nav-sub-item { color: var(--neon-yellow) !important; text-shadow: 0 0 8px rgba(255, 240, 31, 0.4); }
+
+        /* HOVER MENU CHÍNH */
+        .nav-trang-chu:hover { color: var(--neon-blue) !important; text-shadow: 0 0 10px var(--neon-blue); }
+        .nav-gioi-thieu:hover { color: var(--neon-green) !important; text-shadow: 0 0 10px var(--neon-green); }
+        .nav-tin-tuc:hover { color: var(--neon-red) !important; text-shadow: 0 0 10px var(--neon-red); }
+        .nav-to-hop:hover { color: var(--neon-yellow) !important; text-shadow: 0 0 10px var(--neon-yellow); }
+        .nav-dang-ky:hover { color: var(--neon-pink) !important; text-shadow: 0 0 10px var(--neon-pink); }
+
+        /* --- PHẦN CUỐI (FOOTER): ĐEN NHẠT + BO GÓC --- */
+        .footer-contact {
+            margin: 50px 20px 20px 20px; padding: 60px 20px;
+            background: #1e293b; border-radius: 40px; 
+            border-top: 4px solid var(--neon-pink); text-align: center; color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .footer-brand { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 20px; text-shadow: 0 0 15px rgba(255, 255, 255, 0.2); }
+        .contact-details { margin-bottom: 30px; font-size: 16px; color: #cbd5e1; font-weight: 700; }
+        .contact-details a { text-decoration: none; transition: var(--transition); font-weight: 800; }
+        .neon-text-blue { color: var(--neon-blue); }
+        .neon-text-pink { color: var(--neon-pink); }
+        .neon-text-blue:hover { text-shadow: 0 0 15px var(--neon-blue); }
+        .neon-text-pink:hover { text-shadow: 0 0 15px var(--neon-pink); }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #64748b; letter-spacing: 2px; font-weight: 800; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="brand">NHỮNG CHÚ NGỰA CON</a>
+            <div class="menu-wrapper">
+                <ul class="menu-group">
+                    <li><a href="#trang-chu" class="nav-trang-chu">Trang chủ</a></li>
+                    <li class="dropdown">
+                        <a href="#gioi-thieu" class="nav-gioi-thieu">Giới thiệu</a>
+                        <ul class="sub-menu">
+                            <li><a href="#lich-su" class="nav-sub-item">Lịch sử</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#tin-tuc" class="nav-tin-tuc">Tin tức</a>
+                        <ul class="sub-menu">
+                            <li><a href="cz.html" class="nav-sub-item">🧧 Tết 2026</a></li>
+                            <li><a href="#" class="nav-sub-item">🆕 Tin mới</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#to-hop" class="nav-to-hop">Tổ hợp</a>
+                        <ul class="sub-menu">
+                            <li><a href="#khxh" class="nav-sub-item">Khoa học xã hội</a></li>
+                            <li><a href="#khtn" class="nav-sub-item">Khoa học tự nhiên</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="cu.html" class="nav-dang-ky">Đăng ký</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main style="margin-top: 150px; padding: 0 40px; max-width: 1400px; margin-left: auto; margin-right: auto;">
+        <section id="trang-chu" style="margin-bottom: 100px;">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 40px; color: #1e293b; margin-bottom: 30px; border-left: 8px solid var(--neon-blue); padding-left: 20px;">MỞ ĐẦU</h2>
+            <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #f1f5f9;">
+                <p style="font-size: 18px; color: #475569; line-height: 1.8; font-weight: 500;">
+                    Chào mừng bạn đến với <span style="color: var(--neon-blue); font-weight: 800;">NHỮNG CHÚ NGỰA CON</span>. 
+                   Tại đây chúng tôi sẽ đưa tin về trường <em><strong>THPT HUỲNH VĂN NGHỆ</strong></em>. Đảm bảo và cam kết, chúng tôi sẽ cho bạn một môi trường học tập và vui chơi giải trí tốt nhất.<br>
+                   Xin lưu ý đây không phải page chính thức nên không khớp với thời gian thực.
+                </p>
+            </div>
+        </section>
+
+        <section id="tin-tuc" style="margin-bottom: 100px;">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 40px; color: #1e293b; margin-bottom: 30px; border-left: 8px solid var(--neon-red); padding-left: 20px;">TIN TỨC MỚI</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <a href="cz.html" style="text-decoration: none; transition: var(--transition);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="background: white; padding: 30px; border-radius: 20px; border: 2px solid #f1f5f9; position: relative; overflow: hidden;">
+                        <span style="background: var(--neon-red); color: white; padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: 800; position: absolute; top: 20px; right: 20px;">SỰ KIỆN</span>
+                        <h3 style="font-size: 22px; color: #1e293b; margin-top: 20px; margin-bottom: 15px;">🧧 Đón Tết Bính Ngọ 2026</h3>
+                        <p style="color: #64748b; font-size: 15px;">Chuẩn bị cho hành trình rực rỡ sắp tới cùng Những Chú Ngựa Con...</p>
+                        <div style="margin-top: 20px; color: var(--neon-red); font-weight: 800; font-size: 13px;">XEM CHI TIẾT →</div>
+                    </div>
+                </a>
+                <a href="#" style="text-decoration: none; transition: var(--transition);" onmouseover="this.style.transform='translateY(-10px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="background: white; padding: 30px; border-radius: 20px; border: 2px solid #f1f5f9; position: relative;">
+                        <span style="background: var(--neon-blue); color: white; padding: 5px 15px; border-radius: 50px; font-size: 12px; font-weight: 800; position: absolute; top: 20px; right: 20px;">MỚI</span>
+                        <h3 style="font-size: 22px; color: #1e293b; margin-top: 20px; margin-bottom: 15px;">🆕 Tin tức mới</h3>
+                        <p style="color: #64748b; font-size: 15px;">Trải nghiệm không gian Premium hoàn toàn mới với hiệu ứng ánh sáng...</p>
+                        <div style="margin-top: 20px; color: var(--neon-blue); font-weight: 800; font-size: 13px;">XEM CHI TIẾT →</div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+
+
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tiến Quân Ca - Văn Cao</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --flag-red: #da251d;
+        --flag-yellow: #ffcd00;
+        --bg: #fffbfb;
+    }
+    body { margin: 0; font-family: 'Roboto', sans-serif; background: var(--bg); color: #333; }
+
+ 
+    header { background: black; padding: 15px 0; }
+    .khungtrong { max-width: 1000px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; }
+    .khungtrong a { color: white; text-decoration: none; font-weight: 500; text-transform: uppercase; font-size: 0.9rem; }
+    .khungtrong a:hover { color: var(--flag-yellow); }
+
+
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    
+
+    .lyrics {
+        background: white; padding: 40px; border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(218, 37, 29, 0.1);
+        border-top: 5px solid var(--flag-red);
+        text-align: center;
+    }
+    h1 { font-family: 'Playfair Display', serif; color: var(--flag-red); font-size: 2.5rem; margin-bottom: 5px; }
+    .tacgia { color: #777; font-style: italic; margin-bottom: 30px; display: block; }
+    .verse { margin-bottom: 30px; font-size: 1.1rem; line-height: 1.8; color: #444; }
+    .verse p { margin: 5px 0; }
+    .chorus { font-weight: bold; color: #800; }
+    .cot { display: flex; flex-direction: column; gap: 20px; }
+    .videowrapper {
+        border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    h1 a {
+    text-decoration: none;
+    color: #DD0000;
+    }
+    h1 a:hover {
+    color: red;
+    text-decoration: underline;
+    }
+    span a {
+    text-decoration: none;
+    color: black;
+    }
+    span a:hover {
+    color: red;
+    text-decoration: underline;
+    }
+    video { width: 100%; display: block; }
+    
+    .hinh { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 5fr)); gap: 40px; }
+    .hinh img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; transition: transform 0.3s; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .hinh img:hover { transform: scale(1.05); }
+
+
+    .khungtrang { text-align: center; margin: 40px 0; }
+    .nut { display: inline-block; padding: 10px 25px; background: var(--flag-red); color: white; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(218, 37, 29, 0.3); }
+    .nut:hover { background: #b01e17; transform: translateY(-2px); }
+
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+
+
+<div class="container">
+    <div class="lyrics">
+        <h1><a href ="https://ttdn.vn/nghien-cuu-trao-doi/ly-luan-thuc-tien/tien-quan-ca-bai-ca-cua-nhan-dan-viet-nam-84476">TIẾN QUÂN CA</a></h1>
+        <span class="tacgia">Nhạc và lời: <a href = "https://en.wikipedia.org/wiki/V%C4%83n_Cao">Văn Cao</a></span>
+        <hr style="width: 50px; border: 1px solid #ddd; margin: 20px auto;">
+
+        <div class="verse">
+            <p>Đoàn quân Việt Nam đi, chung lòng cứu quốc</p>
+            <p>Bước chân rộn vang trên đường gập ghềnh xa</p>
+            <p>Cờ in máu chiến thắng mang hồn nước</p>
+            <p>Súng ngoài xa chen khúc quân hành ca</p>
+            <p>Đường vinh quang xây xác quân thù</p>
+            <p>Thắng gian lao cùng nhau lập chiến khu</p>
+            <p class="chorus">Vì nhân dân chiến đấu không ngừng</p>
+            <p class="chorus">Tiến mau ra sa trường</p>
+            <p class="chorus">Tiến lên, cùng tiến lên</p>
+            <p class="chorus">Nước non Việt Nam ta, vững bền.</p>
+        </div>
+
+        <div class="verse">
+            <p>Đoàn quân Việt Nam đi, sao vàng phấp phới</p>
+            <p>Dắt giống nòi quê hương qua nơi lầm than</p>
+            <p>Cùng chung sức phấn đấu xây đời mới</p>
+            <p>Đứng đều lên gông xích ta đập tan</p>
+            <p>Từ bao lâu ta nuốt căm hờn</p>
+            <p>Quyết hy sinh đời ta tươi thắm hơn</p>
+            <p class="chorus">Vì nhân dân chiến đấu không ngừng</p>
+            <p class="chorus">Tiến mau ra sa trường</p>
+            <p class="chorus">Tiến lên, cùng tiến lên</p>
+            <p class="chorus">Nước non Việt Nam ta vững bền!</p>
+        </div>
+    </div>
+
+    <div class="cot">
+        <div class="videowrapper">
+            <video controls>
+                <source src="tienquanca.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hinh">
+            <a href ="https://blogcothebanchuabiet.com/tat-tan-tat-ve-a50-dieu-binh-y-nghia-va-quy-mo-su-kien-30-4-2025/"><img src="https://scontent.fsgn21-1.fna.fbcdn.net/v/t39.30808-6/615362060_122205479642487642_1627720336120683821_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=k9BWppcXrfUQ7kNvwHhv8DT&_nc_oc=Adkg78S_SOTlQv5oEcgmWxRS85FQiFHZNF07YZXZp9ZQ-DwrbWPbXWs4DuLj5eHbfAM&_nc_zt=23&_nc_ht=scontent.fsgn21-1.fna&_nc_gid=AHGZxdkOJDue78jnCoQ7nw&oh=00_Afr8UvccOOCvSBkUm5-sSHMHM4231XO5X5edrGJBQ8v5vw&oe=6969B7C9" alt="Duyệt binh"> </a>
+            <p style="text-align:center; font-style:italic; font-size:1rem; color:#666; margin-top:5px;">Diễu hành A50</p>
+            <a href= "https://thethaovanhoa.vn/tong-duyet-dieu-binh-dieu-hanh-a80-di-trong-vong-tay-nhan-dan-20250830124741486.htm"><img src="https://scontent.fsgn21-1.fna.fbcdn.net/v/t39.30808-6/614570385_122205479912487642_6299918953264282966_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=JPuTNTbYGxYQ7kNvwEYH9pg&_nc_oc=AdkEKTIjtVbfaIy3c3sLPCu26YJ_7yD7HN5DFrYTBF6BDTr3fn49DLpiSibNWxHMrbE&_nc_zt=23&_nc_ht=scontent.fsgn21-1.fna&_nc_gid=ZPT4tdwLllEPfqBMFR6QTg&oh=00_Afr9jjV0SVU0WTQosKTWuUcF8TGOw38z91kDWa7QJ0-nuA&oe=6969A126" alt="Không quân"></a>
+            <p style="text-align:center; font-style:italic; font-size:1rem; color:#666; margin-top:5px;">Diễu hành A80</p>
+            <a href ="https://www.elledecoration.vn/cultural-special/heritage/trong-dong-dong-son-am-vang-van-minh-lua-nuoc"><img src="https://scontent.fsgn21-1.fna.fbcdn.net/v/t39.30808-6/615420916_122205480284487642_7412721317968965326_n.jpg?stp=dst-jpg_s960x960_tt6&_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=gBaELOxGY5UQ7kNvwGt_de8&_nc_oc=AdlbblmLbCae_2ZY1WR8Aidy9o_ccJEp5lk0oAYS8FZFxwcGliggi14UWrFKsCV-IVw&_nc_zt=23&_nc_ht=scontent.fsgn21-1.fna&_nc_gid=pJ_Org4b4A61Vx-iYeFEoQ&oh=00_AfpQ3XCdkeNz0DCK2-O-OYMlVkHL2IlwCDr5wNbFWvk9Og&oe=6969AACE" alt="Văn hóa"></a>
+            <p style="text-align:center; font-style:italic; font-size:1rem; color:#666; margin-top:5px;">Trống đồng Việt Nam</p>
+        </div>
+    </div>
+</div>
+
+
+<footer class="footer-contact">
+        <div class="footer-container">
+            <div class="footer-brand">@NHỮNG CHÚ NGỰA CON</div>
+            <div class="contact-details">
+                <p><span>Hotline:</span> <a href="tel:0933628115" class="neon-text-blue">0933628115</a></p>
+                <p><span>Địa chỉ:</span> <a href="#" class="neon-text-pink">đường Ánh Sáng, khu phố Mặt Trời, vùng đất Linh Hồn</a></p>
+            </div>
+            <div class="footer-bottom">
+                &copy; NHỮNG CHÚ NGỰA CON | THE COMPANY OF LIGHT
+            </div>
+        </div>
+    </footer>
